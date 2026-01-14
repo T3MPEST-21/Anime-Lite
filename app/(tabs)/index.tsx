@@ -11,12 +11,12 @@ import { hp, wp } from "@/helpers/common";
 import { supabase } from "@/lib/supabase";
 import { Ionicons } from "@expo/vector-icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { Image } from 'expo-image';
 import { useRouter } from "expo-router";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   Alert,
   FlatList,
-  Image,
   Pressable,
   RefreshControl,
   Share,
@@ -441,41 +441,53 @@ const PostCardItem = ({
           <View style={styles.imageGrid}>
             {imgs.length === 1 ? (
               <Image
-                source={{ uri: imgs[0].image_url }}
+                source={imgs[0].image_url}
                 style={styles.singleImage}
-                resizeMode="cover"
+                contentFit="cover"
+                transition={500}
+                cachePolicy="memory-disk"
               />
             ) : imgs.length === 2 ? (
               <>
                 <Image
-                  source={{ uri: imgs[0].image_url }}
+                  source={imgs[0].image_url}
                   style={styles.twoImageLeft}
-                  resizeMode="cover"
+                  contentFit="cover"
+                  transition={500}
+                  cachePolicy="memory-disk"
                 />
                 <Image
-                  source={{ uri: imgs[1].image_url }}
+                  source={imgs[1].image_url}
                   style={styles.twoImageRight}
-                  resizeMode="cover"
+                  contentFit="cover"
+                  transition={500}
+                  cachePolicy="memory-disk"
                 />
               </>
             ) : (
               <>
                 <Image
-                  source={{ uri: imgs[0].image_url }}
+                  source={imgs[0].image_url}
                   style={styles.threeImageTop}
-                  resizeMode="cover"
+                  contentFit="cover"
+                  transition={500}
+                  cachePolicy="memory-disk"
                 />
                 <View style={styles.bottomRow}>
                   <Image
-                    source={{ uri: imgs[1].image_url }}
+                    source={imgs[1].image_url}
                     style={styles.threeImageBottomLeft}
-                    resizeMode="cover"
+                    contentFit="cover"
+                    transition={500}
+                    cachePolicy="memory-disk"
                   />
                   <View style={styles.threeImageBottomRightContainer}>
                     <Image
-                      source={{ uri: imgs[2].image_url }}
+                      source={imgs[2].image_url}
                       style={styles.threeImageBottomRight}
-                      resizeMode="cover"
+                      contentFit="cover"
+                      transition={500}
+                      cachePolicy="memory-disk"
                     />
                     {imgs.length > 3 && (
                       <View
